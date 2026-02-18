@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Portal | E-Consultation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-w: 260px;
+            --primary-blue: #1e3c72;
+            --accent-blue: #667eea;
+            --bg-gray: #f7fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-gray); 
+            display: grid; 
+            /* Fixed sidebar bucket + Flexible content bucket */
+            grid-template-columns: var(--sidebar-w) 1fr; 
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Fixed to Grid Column 1 */
+        .sidebar {
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar h1 { font-size: 1.4rem; margin-bottom: 2.5rem; color: #63b3ed; }
+        .nav-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .nav-link.active { background: rgba(255,255,255,0.15); color: white; }
+
+        /* Main Content - Grid Column 2 */
+        .main-content { padding: 3rem; }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .welcome-text h2 { color: #2d3748; font-size: 1.8rem; }
+        .signout-btn {
+            background: #fff;
+            color: #e53e3e;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid #fed7d7;
+        }
+
+        /* Scheme Cards Grid */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+            transition: 0.3s;
+        }
+
+        .scheme-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.08); }
+
+        .category-tag {
+            background: #ebf4ff;
+            color: #5a67d8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .scheme-title { margin: 1rem 0 0.5rem; color: #1a202c; font-size: 1.3rem; }
+        .scheme-desc { color: #4a5568; line-height: 1.6; margin-bottom: 1.5rem; }
+
+        /* Comment Area */
+        textarea {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .comment-box {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        .comment-author { font-weight: 700; font-size: 0.85rem; color: #2d3748; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1>Citizen Portal</h1>
+        <a href="#" class="nav-link active">🏠 Overview</a>
+        <a href="#" class="nav-link">💬 My Feedback</a>
+        <a href="#" class="nav-link">🔔 Alerts</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-nav">
+            <div class="welcome-text">
+                <h2>Welcome, {{ name }}</h2>
+                <p style="color: #718096;">Share your thoughts on active government policies.</p>
+            </div>
+            <a href="/logout" class="signout-btn">Sign Out</a>
+        </header>
+
+        <div class="schemes-grid">
+            {% for scheme in schemes %}
+            <div class="scheme-card">
+                <span class="category-tag">{{ scheme.category }}</span>
+                <h3 class="scheme-title">{{ scheme.title }}</h3>
+                <p class="scheme-desc">{{ scheme.description }}</p>
+                
+                <form action="/add_comment" method="POST" style="border-top: 1px solid #f0f4f8; padding-top: 1.5rem;">
+                    <input type="hidden" name="scheme_id" value="{{ scheme._id }}">
+                    <textarea name="comment" placeholder="Write your feedback..." rows="3" required></textarea>
+                    <button type="submit" class="btn-submit">Submit Feedback</button>
+                </form>
+
+                {% if scheme.comments %}
+                <div style="margin-top: 1.5rem;">
+                    <p style="font-size: 0.75rem; font-weight: 800; color: #a0aec0; letter-spacing: 1px;">CITIZEN VOICES</p>
+                    {% for comment in scheme.comments %}
+                    <div class="comment-box">
+                        <span class="comment-author">{{ comment.author }}</span>
+                        <p style="font-size: 0.9rem; color: #4a5568;">{{ comment.text }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>

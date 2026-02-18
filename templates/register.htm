@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | PublicView-AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .title { margin-bottom: 2rem; text-align: center; }
+        .title h2 { color: #1e3c72; font-size: 1.5rem; font-weight: 800; }
+
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .full-width { grid-column: span 2; }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: #4a5568; margin-bottom: 0.4rem; text-transform: uppercase; }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-reg {
+            width: 100%;
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <div class="title">
+            <h2>Join the Portal</h2>
+            <p style="color: #718096; font-size: 0.85rem;">Create your citizen account today</p>
+        </div>
+
+        <form method="POST">
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-reg">Create Account</button>
+        </form>
+        
+        <p style="text-align:center; margin-top:1.5rem; font-size:0.9rem;">
+            Already a member? <a href="{{ url_for('login') }}" style="color:#1e3c72; font-weight:700; text-decoration:none;">Login here</a>
+        </p>
+    </div>
+
+</body>
+</html>

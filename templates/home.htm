@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PublicView-AI | Empowering Governance with AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #63b3ed;
+            --text-dark: #1a202c;
+            --text-light: #718096;
+            --bg-light: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text-dark); background: white; }
+
+        /* Unified Transparent Navbar */
+        .navbar { 
+            background: rgba(30, 60, 114, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 1.25rem 3rem; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: white; letter-spacing: -1px; }
+        
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255, 255, 255, 0.8); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: white; }
+
+        .login-btn { 
+            background: white; 
+            color: var(--primary); 
+            padding: 0.6rem 1.5rem; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: 700; 
+            transition: 0.3s; 
+            border: 1px solid white;
+        }
+
+        .login-btn:hover { background: transparent; color: white; }
+
+        /* Modern Hero Section */
+        .hero-section { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+            padding-top: 80px; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content { position: relative; z-index: 10; max-width: 900px; padding: 0 2rem; }
+        .hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -2px; }
+        .hero-content p { font-size: 1.25rem; margin-bottom: 2.5rem; opacity: 0.9; font-weight: 400; }
+
+        .cta-button { 
+            background: #63b3ed; 
+            color: white; 
+            padding: 1.2rem 2.5rem; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            transition: all 0.3s; 
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); background: #4299e1; }
+
+        /* Professional Features Section */
+        .features-section { padding: 8rem 2rem; max-width: 1300px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 4rem; color: var(--primary); }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .feature-card { 
+            background: white; 
+            padding: 3rem 2rem; 
+            border-radius: 20px; 
+            border: 1px solid #edf2f7;
+            text-align: center; 
+            transition: 0.3s;
+        }
+
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .feature-icon { font-size: 3.5rem; margin-bottom: 1.5rem; }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary); font-weight: 700; }
+        .feature-card p { color: var(--text-light); line-height: 1.7; font-size: 1rem; }
+
+        /* Footer */
+        .footer { background: var(--primary); color: white; text-align: center; padding: 4rem 2rem; }
+        .footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem; }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">PublicView-AI</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                {% if session.get('user_role') == 'admin' %}
+                    <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+                {% elif session.get('user_role') %}
+                    <li><a href="{{ url_for('user_dashboard') }}">My Dashboard</a></li>
+                {% endif %}
+            </ul>
+            {% if session.get('user_role') %}
+                <a href="{{ url_for('logout') }}" class="login-btn">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>E-Consultation Driven by Intelligence</h1>
+            <p>Empowering decision-makers with automated sentiment analysis and scam detection for more transparent governance.</p>
+            {% if not session.get('user_id') %}
+                <a href="{{ url_for('register') }}" class="cta-button">Join the Portal</a>
+            {% else %}
+                <a href="{{ url_for('user_dashboard') if session.get('user_role') != 'admin' else url_for('admin_dashboard') }}" class="cta-button">Enter Dashboard</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">A Secure Feedback Ecosystem</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Policy Stance Detection</h3>
+                <p>Identify whether citizens are in favor or against new initiatives using automated linguistic scoring.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Fraud & Scam Alerts</h3>
+                <p>Protect the platform from malicious actors by automatically flagging suspicious keywords and lottery scams.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Admin Insights</h3>
+                <p>Centralized control panel for policy makers to monitor trends and engagement in real-time.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 PublicView-AI | Project by Ojas Kulkarni (aka pineapple)</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Advanced E-Governance & Transparency Platform</p>
+    </footer>
+
+</body>
+</html>
